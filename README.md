@@ -85,3 +85,9 @@ The Jenkins Declarative Pipeline automates build versioning and artifact publish
 | Jenkins Webhook Pipeline Run | Artifact Uploaded in Nexus |
 | :---: | :---: |
 | ![Jenkins webhook pipeline success](img/07-jenkins-pipeline-webhook-success.png) | ![Nexus artifact uploaded](img/08-nexus-artifact-uploaded.png) |
+
+---
+
+## Author
+
+**Yashashav Goyal** — [@YashashavGoyal](https://github.com/YashashavGoyal)
