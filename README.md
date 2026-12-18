@@ -1,11 +1,27 @@
 # Sonatype Nexus + Jenkins Integration
 
+![Jenkins](https://img.shields.io/badge/Jenkins-D24939?style=for-the-badge&logo=jenkins&logoColor=white)
+![Sonatype Nexus](https://img.shields.io/badge/Sonatype_Nexus_3-1B1F23?style=for-the-badge&logo=sonatype&logoColor=white)
+![Docker](https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white)
+![Ubuntu](https://img.shields.io/badge/Ubuntu_24_LTS-E95420?style=for-the-badge&logo=ubuntu&logoColor=white)
+![AWS EC2](https://img.shields.io/badge/AWS_EC2-FF9900?style=for-the-badge&logo=amazonwebservices&logoColor=white)
+
+> End-to-end CI/CD artifact management lab demonstrating automated build packaging (`.tar.gz`) and versioned publishing to a Dockerized **Sonatype Nexus 3** raw hosted repository using **Jenkins**, **curl**, and **GitHub Webhooks**.
+
+### Tech Stack & Highlights
+- **CI/CD Orchestration:** Jenkins Declarative Pipeline + GitHub Webhook auto-triggers + Jenkins Credentials binding
+- **Artifact Repository:** Dockerized Sonatype Nexus 3 (`sonatype/nexus3`) with persistent Docker volume & raw hosted repo
+- **Target Infrastructure:** 2 × Ubuntu 24 LTS VMs on AWS EC2 (Jenkins Controller, Nexus Server)
+- **Key Files:** `index.html`, `version.txt`, `img/` (step-by-step verification screenshots)
+
+---
+
 ## Integration Architecture
 
 ```mermaid
 flowchart TD
     A["GitHub Repository<br/>App Files (index.html + version.txt)"] --> B["Jenkins Controller (VM 1)<br/>Checkout, Package (.tar.gz) & Upload"]
-    B -->|HTTP :8081 (curl + Credentials)| C["Sonatype Nexus Server (VM 2)<br/>Central Artifact Repository (raw hosted repo)"]
+    B -->|"HTTP :8081 (curl + Credentials)"| C["Sonatype Nexus Server (VM 2)<br/>Central Artifact Repository (raw hosted repo)"]
 ```
 
 ---
